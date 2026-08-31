@@ -94,7 +94,7 @@ def fetch_manifest_from_github(github_url: str, github_token: str = None) -> dic
             print(f"Error parsing JSON from {raw_url}: {e}")
             return None
 
-    print(f"Warning: Could not find manifest.json in {github_url} (tried main and master branches)")
+    print(f"No manifest.json in {github_url} (tried main and master branches)")
     return None
 
 
@@ -156,8 +156,8 @@ def generate_package_details(manifest: dict, readme_names: set[str] = None) -> s
     if readme_names is None:
         readme_names = set()
     name = manifest.get("name", "")
-    version = manifest.get("version", "-")
-    status = format_status(manifest.get("status", "unknown"))
+    version = manifest.get("version", "")
+    status = format_status(manifest.get("status", ""))
     namespace = manifest.get("namespace", "")
     author = manifest.get("author", "")
     tags = ", ".join(manifest.get("tags", []))
@@ -176,8 +176,9 @@ def generate_package_details(manifest: dict, readme_names: set[str] = None) -> s
         repo_path = github.replace("https://github.com/", "").rstrip("/")
         details += f"🔗 **GitHub:** [{repo_path}]({github})\n\n"
 
-    # Shields badges
-    status_lower = manifest.get("status", "unknown").lower()
+    # Shields badges. Version and status are skipped when absent, so a repo
+    # listed inline without them doesn't get an empty badge.
+    status_lower = manifest.get("status", "").lower()
     status_color = {
         "stable": "green",
         "preview": "orange",
@@ -188,15 +189,19 @@ def generate_package_details(manifest: dict, readme_names: set[str] = None) -> s
         "archived": "lightgrey"
     }.get(status_lower, "lightgrey")
 
-    badge_line = f"![Version](https://img.shields.io/badge/version-{version}-blue)"
-    badge_line += f" ![Status](https://img.shields.io/badge/status-{status_lower}-{status_color})"
+    badges = []
+    if version:
+        badges.append(f"![Version](https://img.shields.io/badge/version-{version}-blue)")
+    if status_lower:
+        badges.append(f"![Status](https://img.shields.io/badge/status-{status_lower}-{status_color})")
 
     if github:
         # Add GitHub stars badge
         repo_path = github.replace("https://github.com/", "").rstrip("/")
-        badge_line += f" ![GitHub stars](https://img.shields.io/github/stars/{repo_path}?style=social)"
+        badges.append(f"![GitHub stars](https://img.shields.io/github/stars/{repo_path}?style=social)")
 
-    details += badge_line + "\n\n"
+    if badges:
+        details += " ".join(badges) + "\n\n"
 
     # Description
     details += f"{description}\n\n"
@@ -353,26 +358,36 @@ def generate_readme(
     # Load all manifests from GitHub or local paths
     manifests = []
     for package in packages_config:
+        # Every key except 'path' is a manifest field, written inline. Inline
+        # wins over the fetched manifest, so a repo with no manifest.json (or
+        # one field worth overriding) can be listed from packages.toml alone.
+        inline = {k: v for k, v in package.items() if k != "path"}
+
         # Check for either 'github' or 'path' key
         source = package.get("github") or package.get("path")
-        if not source:
-            print(f"Warning: No GitHub URL or path for package: {package}")
+
+        manifest = None
+        if source:
+            # Determine if it's a local path or GitHub URL
+            is_local = not source.startswith("https://github.com/")
+
+            if is_local:
+                print(f"Loading manifest from local path: {source}...")
+                manifest = load_manifest_from_local(source, base_dir)
+            else:
+                print(f"Fetching manifest from {source}...")
+                manifest = fetch_manifest_from_github(source, github_token)
+
+        merged = {**(manifest or {}), **inline}
+
+        if not merged.get("name"):
+            print(f"Skipping {source or package}: no manifest.json and no inline name")
             continue
 
-        # Determine if it's a local path or GitHub URL
-        is_local = not source.startswith("https://github.com/")
+        if not manifest:
+            print(f"Using inline metadata for {merged['name']}")
 
-        if is_local:
-            print(f"Loading manifest from local path: {source}...")
-            manifest = load_manifest_from_local(source, base_dir)
-        else:
-            print(f"Fetching manifest from {source}...")
-            manifest = fetch_manifest_from_github(source, github_token)
-
-        if manifest:
-            manifests.append(manifest)
-        else:
-            print(f"Failed to load manifest from {source}")
+        manifests.append(merged)
 
     # Generate packages table
     table_lines = ["| Name | Description |"]

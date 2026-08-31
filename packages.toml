@@ -37,6 +37,20 @@ github = "https://github.com/rokubop/talon-pedal-roku"
 [[packages]]
 github = "https://github.com/rokubop/glydr-denshattack-hud"
 
+[[packages]]
+# Not a Talon package, so it has no manifest.json to fetch. Written inline.
+# No version here on purpose: it would be a second place to bump.
+github = "https://github.com/rokubop/bentolaunch"
+name = "bentolaunch"
+title = "BentoLaunch"
+description = "Hotkey overlay of your running apps, taskbar pins, browser tabs and bookmarks, as big icons that are easy to click."
+status = "experimental"
+author = "Rokubop"
+license = "MIT"
+platforms = ["windows"]
+tags = ["launcher", "overlay", "windows"]
+preview = "https://raw.githubusercontent.com/rokubop/bentolaunch/main/assets/preview.png"
+
 # [[packages]]
 # # # github = "https://github.com/rokubop/talon-face-tester"
 # path = "../talon-face-tester"
