@@ -21,6 +21,7 @@ Auto-generated from repo manifests.
 | **[talon&#8209;parrot&#8209;model&#8209;roku](#talon-parrot-model-roku)** | My personal 14 noise parrot model trained on an OpenComm Shokz 2, plus the raw recordings and patterns file |
 | **[talon&#8209;pedal&#8209;roku](#talon-pedal-roku)** | My 3 foot pedal - manage parrot mode(s) and mute |
 | **[glydr&#8209;denshattack&#8209;hud](#glydr-denshattack-hud)** | Glydr foot pedal HUD + F key remap for Denshattack. Standalone Python, no Talon required. Transparent overlay lights up the pedal section you pressed and sends the mapped key to the game. |
+| **[bentolaunch](#bentolaunch)** | Hotkey overlay of your running apps, taskbar pins, browser tabs and bookmarks, as big icons that are easy to click. |
 
 ---
 
@@ -327,7 +328,7 @@ All purpose gamepad rig with advanced stick manipulation and button handling, fo
 
 ### talon-input-map
 
-🔗 **GitHub:** [rokubop/talon-input-map](https://github.com/rokubop/talon-input-map/)
+🔗 **GitHub:** [rokubop/talon-input-map](https://github.com/rokubop/talon-input-map)
 
 ![Version](https://img.shields.io/badge/version-1.2.0-blue) ![Status](https://img.shields.io/badge/status-stable-green) ![GitHub stars](https://img.shields.io/github/stars/rokubop/talon-input-map?style=social)
 
@@ -637,6 +638,26 @@ Glydr foot pedal HUD + F key remap for Denshattack. Standalone Python, no Talon 
 | **Tags** | glydr, foot-pedal, hud, gaming, standalone |
 | **Platforms** | windows, mac, linux |
 | **Pip Dependencies** | [pynput](https://pypi.org/project/pynput/) |
+
+
+---
+
+
+### bentolaunch
+
+🔗 **GitHub:** [rokubop/bentolaunch](https://github.com/rokubop/bentolaunch)
+
+![Status](https://img.shields.io/badge/status-experimental-orange) ![GitHub stars](https://img.shields.io/github/stars/rokubop/bentolaunch?style=social)
+
+Hotkey overlay of your running apps, taskbar pins, browser tabs and bookmarks, as big icons that are easy to click.
+
+<img src="https://raw.githubusercontent.com/rokubop/bentolaunch/main/assets/preview.png" width="450">
+
+| | |
+|---|---|
+| **Tags** | launcher, overlay, windows |
+| **License** | MIT |
+| **Platforms** | windows |
 
 
 ---
