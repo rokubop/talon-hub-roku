@@ -19,7 +19,6 @@ Auto-generated from repo manifests.
 | **[talon&#8209;key&#8209;listener](#talon-key-listener)** | Key listener for Talon. Register any key, combo, or sequence to trigger callbacks on a separate thread, so voice commands won't interrupt your input. |
 | **[talon&#8209;parrot&#8209;rig](#talon-parrot-rig)** | A general-purpose 14-noise parrot mode for hands-free mouse control in Talon. |
 | **[talon&#8209;parrot&#8209;model&#8209;roku](#talon-parrot-model-roku)** | My personal 14 noise parrot model trained on an OpenComm Shokz 2, plus the raw recordings and patterns file |
-| **[talon&#8209;pedal&#8209;roku](#talon-pedal-roku)** | My 3 foot pedal - manage parrot mode(s) and mute |
 | **[glydr&#8209;denshattack&#8209;hud](#glydr-denshattack-hud)** | Glydr foot pedal HUD + F key remap for Denshattack. Standalone Python, no Talon required. Transparent overlay lights up the pedal section you pressed and sends the mapped key to the game. |
 | **[bentolaunch](#bentolaunch)** | Hotkey overlay of your running apps, taskbar pins, browser tabs and bookmarks, as big icons that are easy to click. |
 
@@ -589,37 +588,6 @@ My personal 14 noise parrot model trained on an OpenComm Shokz 2, plus the raw r
 |---|---|
 | **Tags** | parrot |
 
-
----
-
-
-### talon-pedal-roku
-
-🔗 **GitHub:** [rokubop/talon-pedal-roku](https://github.com/rokubop/talon-pedal-roku)
-
-![Version](https://img.shields.io/badge/version-0.3.0-blue) ![Status](https://img.shields.io/badge/status-experimental-orange) ![GitHub stars](https://img.shields.io/github/stars/rokubop/talon-pedal-roku?style=social)
-
-My 3 foot pedal - manage parrot mode(s) and mute
-
-| | |
-|---|---|
-| **Namespace** | `user.pedal` |
-| **Tags** | pedal, parrot, mute |
-| **Dependencies** | [talon-input-map](#talon-input-map) `v1.0.1`, [talon-mouse-rig](#talon-mouse-rig) `v4.1.1`, [talon-parrot-rig](#talon-parrot-rig) `v2.1.0`, [talon-pynput](https://github.com/rokubop/talon-pynput) `v0.2.0`, [talon-rig-core](#talon-rig-core) `v0.6.5`, [talon-ui-elements](#talon-ui-elements) `v0.16.0` |
-| **Pip Dependencies** | [pynput](https://pypi.org/project/pynput/) |
-| **Contributes** | 5 actions |
-
-<details>
-<summary>View all contributions</summary>
-
-**Actions:**
-- `user.pedal_disable`
-- `user.pedal_enable`
-- `user.pedal_mode_cycle`
-- `user.pedal_mode_set`
-- `user.pedal_version`
-
-</details>
 
 ---
 

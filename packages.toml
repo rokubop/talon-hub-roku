@@ -32,9 +32,6 @@ github = "https://github.com/rokubop/talon-parrot-rig"
 github = "https://github.com/rokubop/talon-parrot-model-roku"
 
 [[packages]]
-github = "https://github.com/rokubop/talon-pedal-roku"
-
-[[packages]]
 github = "https://github.com/rokubop/glydr-denshattack-hud"
 
 [[packages]]
