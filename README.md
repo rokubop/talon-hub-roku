@@ -16,7 +16,7 @@ Auto-generated from repo manifests.
 | **[talon&#8209;gamepad&#8209;rig](#talon-gamepad-rig)** | All purpose gamepad rig with advanced stick manipulation and button handling, for Talon. |
 | **[talon&#8209;input&#8209;map](#talon-input-map)** | This is an alternate way to define your input commands in a way that supports combos, throttling, debounce, switching out configs easily without needing to create new modes. Works with parrot noises, foot pedals, face tracking, or any other input source. |
 | **[talon&#8209;noise&#8209;map](#talon-noise-map)** | Advanced remapping for your default Talon pop and hiss noises, using talon-input-map |
-| **[talon&#8209;pynput](#talon-pynput)** | pynput key listener for Talon. Register any key, combo, or sequence to trigger callbacks on a separate thread, so voice commands won't interrupt your input. |
+| **[talon&#8209;key&#8209;listener](#talon-key-listener)** | Key listener for Talon. Register any key, combo, or sequence to trigger callbacks on a separate thread, so voice commands won't interrupt your input. |
 | **[talon&#8209;parrot&#8209;rig](#talon-parrot-rig)** | A general-purpose 14-noise parrot mode for hands-free mouse control in Talon. |
 | **[talon&#8209;parrot&#8209;model&#8209;roku](#talon-parrot-model-roku)** | My personal 14 noise parrot model trained on an OpenComm Shokz 2, plus the raw recordings and patterns file |
 | **[talon&#8209;pedal&#8209;roku](#talon-pedal-roku)** | My 3 foot pedal - manage parrot mode(s) and mute |
@@ -444,33 +444,34 @@ Advanced remapping for your default Talon pop and hiss noises, using talon-input
 ---
 
 
-### talon-pynput
+### talon-key-listener
 
-🔗 **GitHub:** [rokubop/talon-pynput](https://github.com/rokubop/talon-pynput)
+🔗 **GitHub:** [rokubop/talon-key-listener](https://github.com/rokubop/talon-key-listener)
 
-![Version](https://img.shields.io/badge/version-0.2.0-blue) ![Status](https://img.shields.io/badge/status-preview-orange) ![GitHub stars](https://img.shields.io/github/stars/rokubop/talon-pynput?style=social)
+![Version](https://img.shields.io/badge/version-0.3.0-blue) ![Status](https://img.shields.io/badge/status-preview-orange) ![GitHub stars](https://img.shields.io/github/stars/rokubop/talon-key-listener?style=social)
 
-pynput key listener for Talon. Register any key, combo, or sequence to trigger callbacks on a separate thread, so voice commands won't interrupt your input.
+Key listener for Talon. Register any key, combo, or sequence to trigger callbacks on a separate thread, so voice commands won't interrupt your input.
 
-<img src="https://raw.githubusercontent.com/rokubop/talon-pynput/main/preview.svg">
+<img src="https://raw.githubusercontent.com/rokubop/talon-key-listener/main/preview.svg">
 
 | | |
 |---|---|
-| **Namespace** | `user.pynput` |
+| **Namespace** | `user.key_listener` |
 | **Pip Dependencies** | [pynput](https://pypi.org/project/pynput/) |
-| **Contributes** | 7 actions |
+| **Contributes** | 8 actions |
 
 <details>
 <summary>View all contributions</summary>
 
 **Actions:**
-- `user.pynput_is_active`
-- `user.pynput_is_held`
-- `user.pynput_register`
-- `user.pynput_tests`
-- `user.pynput_unregister`
-- `user.pynput_unregister_last`
-- `user.pynput_version`
+- `user.key_listener_backend`
+- `user.key_listener_is_active`
+- `user.key_listener_is_held`
+- `user.key_listener_register`
+- `user.key_listener_tests`
+- `user.key_listener_unregister`
+- `user.key_listener_unregister_last`
+- `user.key_listener_version`
 
 </details>
 
@@ -604,7 +605,7 @@ My 3 foot pedal - manage parrot mode(s) and mute
 |---|---|
 | **Namespace** | `user.pedal` |
 | **Tags** | pedal, parrot, mute |
-| **Dependencies** | [talon-input-map](#talon-input-map) `v1.0.1`, [talon-mouse-rig](#talon-mouse-rig) `v4.1.1`, [talon-parrot-rig](#talon-parrot-rig) `v2.1.0`, [talon-pynput](#talon-pynput) `v0.2.0`, [talon-rig-core](#talon-rig-core) `v0.6.5`, [talon-ui-elements](#talon-ui-elements) `v0.16.0` |
+| **Dependencies** | [talon-input-map](#talon-input-map) `v1.0.1`, [talon-mouse-rig](#talon-mouse-rig) `v4.1.1`, [talon-parrot-rig](#talon-parrot-rig) `v2.1.0`, [talon-pynput](https://github.com/rokubop/talon-pynput) `v0.2.0`, [talon-rig-core](#talon-rig-core) `v0.6.5`, [talon-ui-elements](#talon-ui-elements) `v0.16.0` |
 | **Pip Dependencies** | [pynput](https://pypi.org/project/pynput/) |
 | **Contributes** | 5 actions |
 

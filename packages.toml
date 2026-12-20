@@ -23,7 +23,7 @@ github = "https://github.com/rokubop/talon-input-map"
 github = "https://github.com/rokubop/talon-noise-map"
 
 [[packages]]
-github = "https://github.com/rokubop/talon-pynput"
+github = "https://github.com/rokubop/talon-key-listener"
 
 [[packages]]
 github = "https://github.com/rokubop/talon-parrot-rig"
